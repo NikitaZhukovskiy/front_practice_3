@@ -15,7 +15,9 @@ function App() {
   const shop = useShop()
   const { pathname } = useLocation()
   // При фильтрации оставляем прокрутку на месте.
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   return (
     <>
       <Header count={shop.cart.count} />
@@ -45,7 +47,7 @@ function App() {
 const root = document.getElementById('root')
 if (root)
   createRoot(root).render(
-    <BrowserRouter>
+    <BrowserRouter useTransitions={false}>
       <App />
     </BrowserRouter>,
   )
